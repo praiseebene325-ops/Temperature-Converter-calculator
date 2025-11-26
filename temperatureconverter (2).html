@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temprature converter calculator</title>
+</head>
+<body>
+    <!--
+    This html code is for the first javascript section 
+
+     <p>
+           <button onclick="
+           convertFerenheit(1);
+        ">
+            1
+    </button>
+     <button onclick="
+           convertFerenheit(2);
+        ">
+            2
+    </button>
+    <button onclick="
+           convertFerenheit(3);
+        ">
+            3
+    </button>
+    </p>
+     
+    <p>
+         <button onclick="
+           convertFerenheit(4);
+        ">
+            4
+    </button>
+    <button onclick="
+           convertFerenheit(5);
+        ">
+            5
+    </button>
+    <button onclick="
+           convertFerenheit(6);
+        ">
+            6
+    </button>
+    </p>
+    
+    <p>
+        <button onclick="
+           convertFerenheit(7);
+        ">
+            7
+    </button>
+     <button onclick="
+           convertFerenheit(8);
+        ">
+            8
+    </button>
+    <button onclick="
+           convertFerenheit(9);
+        ">
+            9
+    </button>
+    </p>
+     
+    <p>
+
+    </p>
+    <button onclick="
+           convertFerenheit('F');
+        ">
+            F
+    </button>
+    <button onclick="
+           convertFerenheit('C');
+        ">
+            C
+    </button>
+     <button onclick="
+           convertFerenheit('=');
+        ">
+            =
+    </button>
+
+    <p>
+        <button onclick="
+           convertFerenheit('del');
+        ">
+            DEL
+    </button>
+    <button onclick="
+           convertFerenheit(0);
+        ">
+            0
+    </button>
+    </p>
+    -->
+    <p>
+   <button onclick = "
+        b('1');
+   ">
+     1
+   </button>
+        <button onclick = "
+        b('2');
+   ">
+     2
+   </button>
+   <button onclick = "
+        b('3');
+   ">
+     3
+   </button>
+    </p>
+<p>
+    <button onclick = "
+        b('4');
+   ">
+     4
+   </button>
+      <button onclick = "
+        b('5');
+   ">
+     5
+   </button>
+      <button onclick = "
+        b('6');
+   ">
+     6
+   </button>
+</p>
+<p>
+    <button onclick = "
+        b('7');
+   ">
+     7
+   </button>
+      <button onclick = "
+        b('8');
+   ">
+     8
+   </button>
+         </button>
+      <button onclick = "
+        b('9');
+   ">
+     9
+   </button>
+</p>
+<p>
+    <button onclick = "
+        b('0');
+   ">
+     0
+   </button>
+    <button onclick = "
+        b(`'c`);
+   ">
+     
+     C<sub>f</sub>
+   </button>
+   <button onclick ="
+    a = `${input}${d}  =   ${calculatedInput}${unit}`;
+        console.log(a);
+        localStorage.setItem('d', d);
+        localStorage.setItem('input', input);
+        localStorage.setItem('calculatedInput', calculatedInput);
+        localStorage.setItem('unit',  unit);
+        localStorage.setItem('a',  a);
+   ">
+    =
+   </button>
+</p>
+<p>
+    <button onclick = "
+        b(`'f`);
+   ">
+    F<sub>c</sub>
+   </button>
+    <button onclick = "
+        b(`'c`);
+   ">
+    C<sub>k</sub>
+   </button>
+</p>
+<p>
+   <button onclick ="
+      b(`'k`);
+   ">
+    K<sub>c</sub>
+   </button>
+   <button onclick = "
+        a = '';
+        d = '';
+        input = '';
+        unit = '';
+        calculatedInput = '';
+        console.log (a);
+        localStorage.removeItem('input');
+        localStorage.removeItem('d');
+        localStorage.removeItem('a');
+         localStorage.removeItem('unit');
+          localStorage.removeItem('calculatedInput');
+   ">
+    AC
+   </button>
+</p>
+    <script>
+     /* 
+     This is the first javascript section
+     let temperature = '';
+       let unit = '';
+       let  goBack = '';
+        function convertFerenheit(degree){
+                if (degree >= 0 && degree <= 9) {
+                    temperature +=degree;
+                }
+                else if (degree === 'F' || degree === 'C'){
+                    unit +=degree;
+                }
+                else if (degree === '='  && unit === 'C'){
+                     goBack =  `${temperature}\'${unit}                         ${(eval(temperature*(9/5))+32)}\'F`;
+                     alert(goBack);
+                }
+                else if (degree === '='  && unit === 'F'){
+                    goBack =  `${temperature}\'${unit}                          ${(eval(temperature-32)*(5/9))}\'C`;
+                     alert(goBack);
+                }
+                else if (degree === 'del'){
+                    const zero = zeroDegree();
+                }
+        }
+        function zeroDegree(){
+            temperature = '';
+            unit = '';
+            goBack = '';
+            alert(goBack);
+
+            return goBack
+        }
+        */
+       let a = localStorage.getItem('a')||'';
+       let calculatedInput = localStorage.getItem('calculatedInput')||'';
+       let  input =localStorage.getItem('input')||''
+       let  unit = localStorage.getItem('unit')||''
+       let d = localStorage.getItem('d')||''; 
+        function b(value){
+         if (value >= 0 && value <= 9){
+             input += value ; 
+               console.log(input);
+         }
+         else if (value === `'f`){
+                d = value;
+                calculatedInput = (eval(input)-32) + (5/9) ;
+                unit = `'c`;
+         }
+         else if (value === `'c`){
+                 d = value ;
+                 calculatedInput = (eval(input)*(9/5)) + 32 ;
+                unit = `'f`;
+         }
+                  else if (value === `'k`){
+                    d = value;
+                 calculatedInput = eval(input) - 273.15 ;
+                unit = `'c`;
+         }
+         else if (value === `'c`){
+          d = value ;
+                 calculatedInput = eval(input) +273.15 ;
+                unit = `'k`;
+         }
+       }
+       
+    </script>
+</body>
+</html>
